@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms: UK politics</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        /* 3D Flashcard Flip Mechanics */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+
+        /* Subtle Shake Animation for Wrong Matches */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shake 0.3s ease-in-out;
+        }
+
+        /* Full Screen Shake for Wrong Quiz/Practice Answers */
+        @keyframes screen-shake {
+            0%, 100% { transform: translate(0, 0); }
+            15% { transform: translate(-10px, 2px); }
+            30% { transform: translate(10px, -2px); }
+            45% { transform: translate(-8px, -1px); }
+            60% { transform: translate(8px, 1px); }
+            75% { transform: translate(-4px, 0); }
+        }
+        .animate-screen-shake {
+            animation: screen-shake 0.42s cubic-bezier(.36,.07,.19,.97) both;
+        }
+
+        /* Starburst Particles for Correct Quiz/Practice Answers */
+        @keyframes starburst-particle {
+            0% {
+                transform: translate(-50%, -50%) rotate(var(--angle)) translateY(0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -50%) rotate(var(--angle)) translateY(var(--dist)) scale(0);
+                opacity: 0;
+            }
+        }
+        .starburst-ray {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            border-radius: 9999px;
+            animation: starburst-particle 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-blue-950 selection:text-white">
+
+    <!-- Top Header -->
+    <header class="bg-blue-950 text-white border-b-4 border-red-600 sticky top-0 z-30 shadow-md">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+            <div>
+                <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-red-600 text-white shadow-2xs">
+                        34 Key Terms
+                    </span>
+                    <span class="text-xs font-medium text-blue-200">Interactive Study Tool</span>
+                </div>
+                <h1 class="text-xl sm:text-2xl font-extrabold text-white tracking-tight mt-1">
+                    Terms: UK politics
+                </h1>
+            </div>
+
+            <!-- Mastered Progress Pill -->
+            <div class="flex items-center gap-3 bg-blue-900/80 border border-blue-800 rounded-xl px-3.5 py-2 self-start sm:self-auto">
+                <div class="text-right">
+                    <div class="text-[11px] font-semibold uppercase tracking-wider text-blue-200">Mastered</div>
+                    <div class="text-sm font-bold text-white"><span id="mastered-count">0</span> / 34</div>
+                </div>
+                <div class="w-24 h-2.5 bg-blue-950 rounded-full overflow-hidden border border-blue-800">
+                    <div id="mastered-bar" class="h-full bg-red-500 transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mode Navigation Tabs -->
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <nav class="flex space-x-1 sm:space-x-2 overflow-x-auto pb-px" aria-label="Study Modes">
+                <button onclick="switchTab('flashcards')" id="tab-flashcards"
+                    class="tab-btn whitespace-nowrap px-4 py-3 text-sm font-semibold border-b-4 border-red-500 text-white transition-colors flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                    Flashcards
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-quiz"
+                    class="tab-btn whitespace-nowrap px-4 py-3 text-sm font-semibold border-b-4 border-transparent text-blue-200 hover:text-white hover:border-blue-700 transition-colors flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Multiple Choice Quiz
+                </button>
+                <button onclick="switchTab('practice')" id="tab-practice"
+                    class="tab-btn whitespace-nowrap px-4 py-3 text-sm font-semibold border-b-4 border-transparent text-blue-200 hover:text-white hover:border-blue-700 transition-colors flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                    Term Practice
+                </button>
+                <button onclick="switchTab('matching')" id="tab-matching"
+                    class="tab-btn whitespace-nowrap px-4 py-3 text-sm font-semibold border-b-4 border-transparent text-blue-200 hover:text-white hover:border-blue-700 transition-colors flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                    Matching Game
+                </button>
+                <button onclick="switchTab('glossary')" id="tab-glossary"
+                    class="tab-btn whitespace-nowrap px-4 py-3 text-sm font-semibold border-b-4 border-transparent text-blue-200 hover:text-white hover:border-blue-700 transition-colors flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"></path></svg>
+                    Term List
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- ==================== 1. FLASHCARDS SECTION ==================== -->
+        <section id="section-flashcards" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900">Flashcards</h2>
+                    <p class="text-sm text-slate-500">Click the card or press <kbd class="px-1.5 py-0.5 text-xs font-semibold bg-white border border-slate-300 rounded shadow-2xs">Space</kbd> to flip.</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <label class="inline-flex items-center gap-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 px-3 py-2 rounded-xl cursor-pointer hover:bg-slate-50 select-none">
+                        <input type="checkbox" id="filter-unmastered" onchange="applyFlashcardFilter()" class="rounded text-blue-900 focus:ring-blue-900">
+                        Hide Mastered
+                    </label>
+                    <button onclick="shuffleFlashcards()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 active:scale-95 transition">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                        Shuffle
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card Area -->
+            <div id="flashcard-empty-state" class="hidden bg-white border border-slate-200 rounded-2xl p-10 text-center space-y-4 shadow-2xs">
+                <div class="w-12 h-12 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900">All Terms Mastered!</h3>
+                <p class="text-sm text-slate-600 max-w-md mx-auto">You have marked all 34 terms as mastered. Uncheck "Hide Mastered" or reset your progress to review them again.</p>
+                <button onclick="resetMastered()" class="px-4 py-2 text-sm font-semibold text-white bg-blue-900 rounded-xl hover:bg-blue-950 transition">
+                    Reset Progress
+                </button>
+            </div>
+
+            <div id="flashcard-stage" class="space-y-5">
+                <div class="perspective-1000 w-full max-w-2xl mx-auto">
+                    <div id="flashcard-inner" onclick="flipCard()" class="relative w-full min-h-[300px] sm:min-h-[340px] cursor-pointer transform-style-3d">
+                        
+                        <!-- Front (Term) -->
+                        <div class="absolute inset-0 backface-hidden bg-white border-2 border-slate-200 hover:border-blue-800 rounded-2xl shadow-sm p-6 sm:p-10 flex flex-col justify-between transition-colors">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-blue-900 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-lg">Term</span>
+                                <span id="fc-counter" class="text-xs font-semibold text-slate-400">1 / 34</span>
+                            </div>
+                            <div class="my-auto text-center py-4">
+                                <h3 id="fc-term" class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-snug">
+                                    By-election
+                                </h3>
+                            </div>
+                            <div class="flex items-center justify-between text-xs text-slate-400">
+                                <span id="fc-mastered-badge" class="hidden inline-flex items-center gap-1 font-semibold text-emerald-600">
+                                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
+                                    Mastered
+                                </span>
+                                <span class="ml-auto flex items-center gap-1">
+                                    Tap to reveal definition
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Back (Definition) -->
+                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-blue-950 text-white border-2 border-red-600 rounded-2xl shadow-md p-6 sm:p-10 flex flex-col justify-between">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-white bg-red-600 px-2.5 py-1 rounded-lg">Definition</span>
+                                <span id="fc-term-mini" class="text-xs font-semibold text-blue-200 truncate max-w-[60%]">By-election</span>
+                            </div>
+                            <div class="my-auto py-4">
+                                <p id="fc-definition" class="text-base sm:text-lg text-slate-100 leading-relaxed text-center font-medium">
+                                    Definition text goes here.
+                                </p>
+                            </div>
+                            <div class="flex items-center justify-end text-xs text-blue-300">
+                                <span>Tap to see term</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="max-w-2xl mx-auto flex flex-wrap items-center justify-between gap-3">
+                    <button onclick="prevCard()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 active:scale-95 transition shadow-2xs">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        Previous
+                    </button>
+
+                    <button id="btn-toggle-mastered" onclick="toggleCurrentMastered()" class="order-first sm:order-none w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold rounded-xl border transition active:scale-95">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                        <span id="btn-mastered-label">Mark as Mastered</span>
+                    </button>
+
+                    <button onclick="nextCard()" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-white bg-blue-900 rounded-xl hover:bg-blue-950 active:scale-95 transition shadow-2xs">
+                        Next
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. MULTIPLE CHOICE QUIZ SECTION ==================== -->
+        <section id="section-quiz" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900">Multiple Choice Quiz</h2>
+                    <p class="text-sm text-slate-500">Select the matching term. Your final score will be revealed at the end.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <select id="quiz-length" onchange="startQuiz()" class="text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-900">
+                        <option value="10">10 Questions</option>
+                        <option value="20">20 Questions</option>
+                        <option value="34" selected>All 34 Terms</option>
+                    </select>
+                    <button onclick="startQuiz()" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-blue-900 rounded-xl hover:bg-blue-950 transition">
+                        Restart Quiz
+                    </button>
+                </div>
+            </div>
+
+            <!-- Active Quiz Card -->
+            <div id="quiz-container" class="bg-white border border-slate-200 border-t-4 border-t-blue-900 rounded-2xl shadow-2xs p-6 sm:p-8 max-w-3xl mx-auto space-y-6">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                    <span id="quiz-progress-text" class="text-xs font-bold uppercase tracking-wider text-blue-900">Question 1 of 34</span>
+                    <span class="text-xs font-semibold bg-red-50 text-red-700 border border-red-200 px-3 py-1 rounded-full">Test Mode</span>
+                </div>
+
+                <div class="space-y-2">
+                    <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Which term matches this definition?</span>
+                    <p id="quiz-question-text" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">
+                        Loading question...
+                    </p>
+                </div>
+
+                <div id="quiz-options" class="grid grid-cols-1 gap-3">
+                    <!-- Options injected via JS -->
+                </div>
+
+                <div id="quiz-feedback" class="hidden rounded-xl p-4 text-sm font-medium flex items-center justify-between gap-4">
+                    <span id="quiz-feedback-text"></span>
+                    <button onclick="nextQuizQuestion()" class="shrink-0 px-4 py-2 bg-blue-950 text-white text-xs font-bold rounded-lg hover:bg-blue-900 transition">
+                        Next Question &rarr;
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quiz Summary Screen -->
+            <div id="quiz-summary" class="hidden bg-white border border-slate-200 border-t-4 border-t-red-600 rounded-2xl shadow-2xs p-8 max-w-2xl mx-auto text-center space-y-5">
+                <div class="w-20 h-20 rounded-2xl bg-blue-950 text-white border-2 border-red-500 flex items-center justify-center mx-auto text-2xl font-extrabold" id="quiz-final-percent">
+                    100%
+                </div>
+                <div class="space-y-1">
+                    <h3 class="text-xl font-extrabold text-slate-900">Quiz Complete!</h3>
+                    <p id="quiz-final-stats" class="text-base font-semibold text-blue-950">You scored 34 out of 34.</p>
+                </div>
+                <div id="quiz-missed-container" class="hidden text-left bg-red-50/70 border border-red-200 rounded-xl p-4 space-y-2">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-red-800">Terms Missed (Review in Term Practice):</h4>
+                    <ul id="quiz-missed-list" class="text-sm text-red-950 space-y-1.5 list-disc list-inside"></ul>
+                </div>
+                <div class="pt-2 flex flex-wrap justify-center gap-3">
+                    <button onclick="startQuiz()" class="px-6 py-3 bg-blue-900 text-white text-sm font-semibold rounded-xl hover:bg-blue-950 transition">
+                        Retake Quiz
+                    </button>
+                    <button onclick="switchTab('practice')" class="px-6 py-3 bg-red-600 text-white text-sm font-semibold rounded-xl hover:bg-red-700 transition">
+                        Go to Term Practice
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. TERM PRACTICE (MASTERY LOOP) SECTION ==================== -->
+        <section id="section-practice" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h2 class="text-lg font-bold text-slate-900">Term Practice</h2>
+                        <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-red-100 text-red-800 border border-red-200">Until 100% Correct</span>
+                    </div>
+                    <p class="text-sm text-slate-500">Missed terms are placed back into the queue until you answer every single one correctly.</p>
+                </div>
+                <div class="flex items-center gap-2">
+                    <select id="practice-length" onchange="startPractice()" class="text-xs font-semibold text-slate-700 bg-white border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-900">
+                        <option value="10">10 Terms</option>
+                        <option value="20">20 Terms</option>
+                        <option value="34" selected>All 34 Terms</option>
+                    </select>
+                    <button onclick="startPractice()" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-blue-900 rounded-xl hover:bg-blue-950 transition">
+                        Restart Practice
+                    </button>
+                </div>
+            </div>
+
+            <!-- Active Practice Card -->
+            <div id="practice-container" class="bg-white border border-slate-200 border-t-4 border-t-red-600 rounded-2xl shadow-2xs p-6 sm:p-8 max-w-3xl mx-auto space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+                    <div class="flex items-center gap-2">
+                        <span id="practice-cleared-badge" class="text-xs font-bold uppercase tracking-wider text-blue-950 bg-blue-50 border border-blue-200 px-3 py-1 rounded-full">
+                            Cleared: 0 / 34
+                        </span>
+                        <span id="practice-remaining-badge" class="text-xs font-semibold text-slate-500">
+                            34 remaining in queue
+                        </span>
+                    </div>
+                    <span id="practice-requeue-tag" class="hidden text-xs font-bold bg-amber-100 text-amber-800 border border-amber-300 px-2.5 py-1 rounded-full">
+                        Retry Term
+                    </span>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+                    <div id="practice-progress-bar" class="h-full bg-blue-900 transition-all duration-300" style="width: 0%"></div>
+                </div>
+
+                <div class="space-y-2">
+                    <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Which term matches this definition?</span>
+                    <p id="practice-question-text" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed">
+                        Loading practice question...
+                    </p>
+                </div>
+
+                <div id="practice-options" class="grid grid-cols-1 gap-3">
+                    <!-- Options injected via JS -->
+                </div>
+
+                <div id="practice-feedback" class="hidden rounded-xl p-4 text-sm font-medium flex items-center justify-between gap-4">
+                    <span id="practice-feedback-text"></span>
+                    <button onclick="nextPracticeQuestion()" class="shrink-0 px-4 py-2 bg-blue-950 text-white text-xs font-bold rounded-lg hover:bg-blue-900 transition">
+                        Continue &rarr;
+                    </button>
+                </div>
+            </div>
+
+            <!-- Practice Complete Screen -->
+            <div id="practice-summary" class="hidden bg-white border border-slate-200 border-t-4 border-t-emerald-600 rounded-2xl shadow-2xs p-8 max-w-2xl mx-auto text-center space-y-5">
+                <div class="w-16 h-16 rounded-2xl bg-emerald-50 text-emerald-600 border-2 border-emerald-200 flex items-center justify-center mx-auto">
+                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                </div>
+                <div class="space-y-1">
+                    <h3 class="text-xl font-extrabold text-slate-900">All Terms Cleared!</h3>
+                    <p id="practice-final-stats" class="text-sm text-slate-600">You successfully answered all 34 terms.</p>
+                </div>
+                <div class="pt-2">
+                    <button onclick="startPractice()" class="px-6 py-3 bg-blue-900 text-white text-sm font-semibold rounded-xl hover:bg-blue-950 transition">
+                        Practice Again
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. MATCHING GAME SECTION ==================== -->
+        <section id="section-matching" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900">Matching Activity</h2>
+                    <p class="text-sm text-slate-500">Select a term on the left and match it with its corresponding definition on the right.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span id="match-round-indicator" class="text-xs font-semibold text-slate-700 bg-white border border-slate-200 px-3 py-2 rounded-xl">
+                        Pairs matched: <strong id="match-count" class="text-blue-900">0</strong> / 6
+                    </span>
+                    <button onclick="initMatchingRound()" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-blue-900 rounded-xl hover:bg-blue-950 transition">
+                        New Round
+                    </button>
+                </div>
+            </div>
+
+            <div id="match-complete-banner" class="hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-emerald-900">Round Cleared!</h3>
+                        <p class="text-xs text-emerald-700">Great job matching all 6 pairs. Ready for another set of terms?</p>
+                    </div>
+                </div>
+                <button onclick="initMatchingRound()" class="w-full sm:w-auto px-4 py-2 bg-emerald-600 text-white text-xs font-bold rounded-xl hover:bg-emerald-700 transition">
+                    Next 6 Terms &rarr;
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-6 items-start">
+                <!-- Terms Column -->
+                <div class="md:col-span-5 space-y-2.5">
+                    <div class="text-xs font-bold uppercase tracking-wider text-blue-900 px-1">Terms</div>
+                    <div id="match-terms-col" class="space-y-2.5">
+                        <!-- Terms injected here -->
+                    </div>
+                </div>
+
+                <!-- Definitions Column -->
+                <div class="md:col-span-7 space-y-2.5">
+                    <div class="text-xs font-bold uppercase tracking-wider text-red-700 px-1">Definitions</div>
+                    <div id="match-defs-col" class="space-y-2.5">
+                        <!-- Definitions injected here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. TERM LIST / GLOSSARY SECTION ==================== -->
+        <section id="section-glossary" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900">Complete Term List</h2>
+                    <p class="text-sm text-slate-500">Browse, search, and track all 34 concepts.</p>
+                </div>
+                <div class="relative w-full sm:w-72">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    <input type="text" id="glossary-search" oninput="renderGlossary()" placeholder="Search terms or definitions..."
+                        class="w-full pl-10 pr-4 py-2 text-sm bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-900">
+                </div>
+            </div>
+
+            <div id="glossary-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Cards injected via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 bg-white mt-auto">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <span>Terms: UK politics &bull; 34 Terms Loaded</span>
+            <button onclick="resetMastered()" class="text-slate-400 hover:text-red-600 transition underline">
+                Reset Saved Progress
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        // ==========================================
+        // DATA: ALL 34 TERMS & DEFINITIONS
+        // Categorised for plausible multiple-choice distractors
+        // ==========================================
+        const TERMS_DATA = [
+            {
+                id: 1,
+                category: "elections",
+                term: "By-election",
+                definition: "A special vote held in a single constituency between general elections when the sitting representative dies, resigns, is disqualified, or is removed from office."
+            },
+            {
+                id: 2,
+                category: "elections",
+                term: "First-past-the-post",
+                definition: "A winner-takes-all voting system used in UK general elections where the candidate with the most votes in a constituency wins the seat, even without an absolute majority."
+            },
+            {
+                id: 3,
+                category: "elections",
+                term: "Constituency",
+                definition: "A specific geographical area represented by one elected member in the House of Commons, as well as the body of voters living within it."
+            },
+            {
+                id: 4,
+                category: "government",
+                term: "Coalition government",
+                definition: "An administration formed when two or more political parties join together and share cabinet positions because no single party won enough seats to rule alone."
+            },
+            {
+                id: 5,
+                category: "elections",
+                term: "Hung Parliament",
+                definition: "A situation following a general election in which no single political party wins an overall majority of seats in the House of Commons."
+            },
+            {
+                id: 6,
+                category: "constitution",
+                term: "Constitutional Monarchy",
+                definition: "A system of government in which a king or queen serves as ceremonial head of state, while political power is exercised by an elected parliament within the limits of a constitution."
+            },
+            {
+                id: 7,
+                category: "parliament",
+                term: "The House of Lords",
+                definition: "The unelected upper chamber of the UK Parliament—consisting solely of appointed life peers and Church of England bishops following the 2026 abolition of inherited seats—that reviews, amends, and can temporarily delay legislation."
+            },
+            {
+                id: 8,
+                category: "elections",
+                term: "General Election",
+                definition: "A nationwide vote held at least every five years to elect Members of Parliament across all 650 constituencies; the leader of the winning party normally becomes Prime Minister."
+            },
+            {
+                id: 9,
+                category: "parliament",
+                term: "Parliament",
+                definition: "The UK's supreme legislative body—made up of the House of Commons and the House of Lords—responsible for making laws, debating issues, and checking the government's work."
+            },
+            {
+                id: 10,
+                category: "parliament",
+                term: "House of Commons",
+                definition: "The democratically elected lower chamber of the UK Parliament where 650 MPs debate national issues, vote on laws, and hold the government to account."
+            },
+            {
+                id: 11,
+                category: "legislation",
+                term: "Bill",
+                definition: "A formal proposal for a new law, or a change to an existing law, that is debated and voted on in both chambers of Parliament before it can become law."
+            },
+            {
+                id: 12,
+                category: "legislation",
+                term: "Act",
+                definition: "A formal law that has been approved by both chambers of Parliament and granted Royal Assent by the monarch."
+            },
+            {
+                id: 13,
+                category: "roles",
+                term: "Backbenchers",
+                definition: "Members of Parliament or the House of Lords who do not hold government ministerial posts or official opposition spokesperson roles, sitting behind their party leaders in the chamber."
+            },
+            {
+                id: 14,
+                category: "government",
+                term: "The Cabinet",
+                definition: "The inner circle of the most senior government ministers, chosen and led by the Prime Minister, who meet regularly to make major policy decisions."
+            },
+            {
+                id: 15,
+                category: "elections",
+                term: "Local elections",
+                definition: "Votes held at least every four years to choose councillors who run municipal and regional services; England and Wales use First-Past-the-Post, while Scotland and Northern Ireland use Single Transferable Vote."
+            },
+            {
+                id: 16,
+                category: "government",
+                term: "The Opposition",
+                definition: "The largest political party in the House of Commons that is not in government, tasked with questioning, challenging, and offering alternatives to government policy."
+            },
+            {
+                id: 17,
+                category: "roles",
+                term: "Hereditary Peer",
+                definition: "A member of the British nobility whose title is passed down through family inheritance, a group whose automatic right to sit in the upper chamber of Parliament was abolished in 2026."
+            },
+            {
+                id: 18,
+                category: "government",
+                term: "The Shadow Cabinet",
+                definition: "A team of senior politicians from the main party outside government, each assigned to mirror, question, and challenge a specific government minister."
+            },
+            {
+                id: 19,
+                category: "roles",
+                term: "MP (Member of Parliament)",
+                definition: "An individual elected by voters in a specific constituency to represent them in the House of Commons."
+            },
+            {
+                id: 20,
+                category: "government",
+                term: "PM (Prime Minister)",
+                definition: "The head of the UK government and leader of the political party that commands a majority in the House of Commons."
+            },
+            {
+                id: 21,
+                category: "elections",
+                term: "Manifesto",
+                definition: "A public document published by a political party before an election outlining its core principles and the policies it promises to introduce if elected."
+            },
+            {
+                id: 22,
+                category: "roles",
+                term: "Whip",
+                definition: "A party official in Parliament responsible for enforcing discipline and ensuring their party's members turn up and vote according to the party line."
+            },
+            {
+                id: 23,
+                category: "roles",
+                term: "Life Peer",
+                definition: "A member of the unelected upper chamber of Parliament who scrutinises and amends legislation, now appointed for life. The title is not passed on."
+            },
+            {
+                id: 24,
+                category: "legislation",
+                term: "Motion of no confidence",
+                definition: "A formal vote in the House of Commons to test whether the government still has the support of a majority of MPs; losing it usually triggers a general election or a new government."
+            },
+            {
+                id: 25,
+                category: "history",
+                term: "First Reform Act (1832)",
+                definition: "Landmark 19th-century legislation that overhauled the British voting system by giving parliamentary seats to growing industrial cities and expanding voting rights to more property-owning men."
+            },
+            {
+                id: 26,
+                category: "constitution",
+                term: "Monarch",
+                definition: "A sovereign ruler, such as a king or queen, who serves as the head of state."
+            },
+            {
+                id: 27,
+                category: "constitution",
+                term: "Devolution",
+                definition: "The transfer of specific political powers and law-making authority from the central UK Parliament in Westminster to regional legislatures in Scotland, Wales, and Northern Ireland."
+            },
+            {
+                id: 28,
+                category: "legislation",
+                term: "Royal Assent",
+                definition: "The formal, ceremonial approval given by the monarch to a bill that has passed both Houses of Parliament, officially turning it into an Act of Parliament."
+            },
+            {
+                id: 29,
+                category: "government",
+                term: "Civil Service",
+                definition: "The politically neutral, permanent bureaucracy of officials who advise government ministers and carry out the day-to-day administration of public policy, regardless of which party is in power."
+            },
+            {
+                id: 30,
+                category: "history",
+                term: "Suffrage",
+                definition: "The legal right to vote in public political elections, a right gradually expanded across Britain through 19th- and 20th-century reform movements."
+            },
+            {
+                id: 31,
+                category: "constitution",
+                term: "Magna Carta (1215)",
+                definition: "A foundational medieval charter sealed by King John of England that established for the first time that the monarch was subject to the rule of law and guaranteed basic legal protections to barons."
+            },
+            {
+                id: 32,
+                category: "constitution",
+                term: "Bill of Rights (1689)",
+                definition: "A landmark constitutional statute passed after the Glorious Revolution that strictly limited royal authority, guaranteed free elections and free speech in Parliament, and established parliamentary supremacy over the Crown."
+            },
+            {
+                id: 33,
+                category: "history",
+                term: "Representation of the People Act 1918",
+                definition: "Historic post-World War I legislation that abolished nearly all property qualifications for men over 21 and granted voting rights for the first time to women over 30 who met property requirements."
+            },
+            {
+                id: 34,
+                category: "history",
+                term: "Representation of the People Act 1928",
+                definition: "Landmark equal-franchise legislation that lowered the voting age for women from 30 to 21, granting all adult women and men in Britain equal voting rights on the exact same terms."
+            }
+        ];
+
+        // ==========================================
+        // STATE MANAGEMENT & STORAGE
+        // ==========================================
+        const STORAGE_KEY = 'uk_politics_mastered_v1';
+        let masteredIds = new Set();
+        let activeTab = 'flashcards';
+
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (saved) {
+                masteredIds = new Set(JSON.parse(saved));
+            }
+        } catch (e) {
+            console.warn('Could not load saved progress:', e);
+        }
+
+        function saveProgress() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify([...masteredIds]));
+            } catch (e) {
+                console.warn('Could not save progress:', e);
+            }
+            updateMasteredHeader();
+        }
+
+        function updateMasteredHeader() {
+            const count = masteredIds.size;
+            const total = TERMS_DATA.length;
+            const pct = Math.round((count / total) * 100);
+            document.getElementById('mastered-count').textContent = count;
+            document.getElementById('mastered-bar').style.width = `${pct}%`;
+        }
+
+        function resetMastered() {
+            masteredIds.clear();
+            saveProgress();
+            applyFlashcardFilter();
+            renderGlossary();
+        }
+
+        // Utility: Fisher-Yates Shuffle
+        function shuffleArray(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // Visual Feedback Helpers: Screen Shake & Starburst
+        function triggerScreenShake() {
+            document.body.classList.remove('animate-screen-shake');
+            void document.body.offsetWidth;
+            document.body.classList.add('animate-screen-shake');
+            setTimeout(() => {
+                document.body.classList.remove('animate-screen-shake');
+            }, 450);
+        }
+
+        function triggerStarburst(targetEl) {
+            const rect = targetEl ? targetEl.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+            const originX = rect.left + rect.width / 2;
+            const originY = rect.top + rect.height / 2;
+            const colors = ['#dc2626', '#1e3a8a', '#f59e0b', '#10b981', '#2563eb', '#ef4444'];
+            const particleCount = 24;
+
+            for (let i = 0; i < particleCount; i++) {
+                const ray = document.createElement('div');
+                ray.className = 'starburst-ray';
+                const angle = (360 / particleCount) * i + (Math.random() * 10 - 5);
+                const distance = 65 + Math.random() * 65;
+                const isStarDot = i % 2 === 0;
+
+                ray.style.left = `${originX}px`;
+                ray.style.top = `${originY}px`;
+                ray.style.width = isStarDot ? '8px' : '4px';
+                ray.style.height = isStarDot ? '8px' : '16px';
+                ray.style.backgroundColor = colors[i % colors.length];
+                ray.style.setProperty('--angle', `${angle}deg`);
+                ray.style.setProperty('--dist', `-${distance}px`);
+
+                document.body.appendChild(ray);
+                setTimeout(() => ray.remove(), 700);
+            }
+        }
+
+        // Builds 3 plausible alternatives from the same thematic category
+        function buildThreeOptions(targetTerm) {
+            const relatedPool = TERMS_DATA.filter(t => t.id !== targetTerm.id && t.category === targetTerm.category);
+            let distractors = shuffleArray(relatedPool).slice(0, 2);
+
+            if (distractors.length < 2) {
+                const fallbackPool = TERMS_DATA.filter(t => t.id !== targetTerm.id && !distractors.some(d => d.id === t.id));
+                distractors = distractors.concat(shuffleArray(fallbackPool).slice(0, 2 - distractors.length));
+            }
+            return shuffleArray([targetTerm, ...distractors]);
+        }
+
+        // ==========================================
+        // TAB NAVIGATION
+        // ==========================================
+        function switchTab(tabName) {
+            activeTab = tabName;
+            const tabs = ['flashcards', 'quiz', 'practice', 'matching', 'glossary'];
+
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                const sec = document.getElementById(`section-${t}`);
+                if (t === tabName) {
+                    btn.classList.remove('border-transparent', 'text-blue-200');
+                    btn.classList.add('border-red-500', 'text-white');
+                    sec.classList.remove('hidden');
+                } else {
+                    btn.classList.add('border-transparent', 'text-blue-200');
+                    btn.classList.remove('border-red-500', 'text-white');
+                    sec.classList.add('hidden');
+                }
+            });
+
+            if (tabName === 'quiz' && quizQueue.length === 0) startQuiz();
+            if (tabName === 'practice' && practiceQueue.length === 0 && practiceClearedCount === 0) startPractice();
+            if (tabName === 'matching' && matchRoundTerms.length === 0) initMatchingRound();
+            if (tabName === 'glossary') renderGlossary();
+        }
+
+        // ==========================================
+        // 1. FLASHCARDS LOGIC
+        // ==========================================
+        let flashcardDeck = [...TERMS_DATA];
+        let currentCardIndex = 0;
+        let isCardFlipped = false;
+
+        function applyFlashcardFilter() {
+            const hideMastered = document.getElementById('filter-unmastered').checked;
+            if (hideMastered) {
+                flashcardDeck = TERMS_DATA.filter(t => !masteredIds.has(t.id));
+            } else {
+                flashcardDeck = [...TERMS_DATA];
+            }
+            currentCardIndex = 0;
+            isCardFlipped = false;
+            renderFlashcard();
+        }
+
+        function shuffleFlashcards() {
+            flashcardDeck = shuffleArray(flashcardDeck);
+            currentCardIndex = 0;
+            isCardFlipped = false;
+            renderFlashcard();
+        }
+
+        function renderFlashcard() {
+            const emptyState = document.getElementById('flashcard-empty-state');
+            const stage = document.getElementById('flashcard-stage');
+
+            if (flashcardDeck.length === 0) {
+                emptyState.classList.remove('hidden');
+                stage.classList.add('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            stage.classList.remove('hidden');
+
+            if (currentCardIndex >= flashcardDeck.length) currentCardIndex = 0;
+            if (currentCardIndex < 0) currentCardIndex = flashcardDeck.length - 1;
+
+            const item = flashcardDeck[currentCardIndex];
+            const inner = document.getElementById('flashcard-inner');
+
+            if (isCardFlipped) {
+                inner.classList.add('rotate-y-180');
+            } else {
+                inner.classList.remove('rotate-y-180');
+            }
+
+            document.getElementById('fc-counter').textContent = `${currentCardIndex + 1} / ${flashcardDeck.length}`;
+            document.getElementById('fc-term').textContent = item.term;
+            document.getElementById('fc-term-mini').textContent = item.term;
+            document.getElementById('fc-definition').textContent = item.definition;
+
+            const isMastered = masteredIds.has(item.id);
+            const badge = document.getElementById('fc-mastered-badge');
+            const toggleBtn = document.getElementById('btn-toggle-mastered');
+            const toggleLabel = document.getElementById('btn-mastered-label');
+
+            if (isMastered) {
+                badge.classList.remove('hidden');
+                toggleBtn.className = "order-first sm:order-none w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition active:scale-95";
+                toggleLabel.textContent = "Mastered ✓";
+            } else {
+                badge.classList.add('hidden');
+                toggleBtn.className = "order-first sm:order-none w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 transition active:scale-95";
+                toggleLabel.textContent = "Mark as Mastered";
+            }
+        }
+
+        function flipCard() {
+            isCardFlipped = !isCardFlipped;
+            renderFlashcard();
+        }
+
+        function nextCard() {
+            if (flashcardDeck.length === 0) return;
+            isCardFlipped = false;
+            currentCardIndex = (currentCardIndex + 1) % flashcardDeck.length;
+            renderFlashcard();
+        }
+
+        function prevCard() {
+            if (flashcardDeck.length === 0) return;
+            isCardFlipped = false;
+            currentCardIndex = (currentCardIndex - 1 + flashcardDeck.length) % flashcardDeck.length;
+            renderFlashcard();
+        }
+
+        function toggleCurrentMastered() {
+            if (flashcardDeck.length === 0) return;
+            const item = flashcardDeck[currentCardIndex];
+            if (masteredIds.has(item.id)) {
+                masteredIds.delete(item.id);
+            } else {
+                masteredIds.add(item.id);
+            }
+            saveProgress();
+            if (document.getElementById('filter-unmastered').checked && masteredIds.has(item.id)) {
+                applyFlashcardFilter();
+            } else {
+                renderFlashcard();
+            }
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (activeTab !== 'flashcards') return;
+            if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+            if (e.code === 'Space') {
+                e.preventDefault();
+                flipCard();
+            } else if (e.code === 'ArrowRight') {
+                nextCard();
+            } else if (e.code === 'ArrowLeft') {
+                prevCard();
+            }
+        });
+
+        // ==========================================
+        // 2. MULTIPLE CHOICE QUIZ LOGIC
+        // ==========================================
+        let quizQueue = [];
+        let quizIndex = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+        let quizMissed = [];
+
+        function startQuiz() {
+            const len = parseInt(document.getElementById('quiz-length').value, 10);
+            quizQueue = shuffleArray(TERMS_DATA).slice(0, len);
+            quizIndex = 0;
+            quizScore = 0;
+            quizMissed = [];
+            quizAnswered = false;
+
+            document.getElementById('quiz-container').classList.remove('hidden');
+            document.getElementById('quiz-summary').classList.add('hidden');
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            quizAnswered = false;
+            const current = quizQueue[quizIndex];
+            document.getElementById('quiz-progress-text').textContent = `Question ${quizIndex + 1} of ${quizQueue.length}`;
+            document.getElementById('quiz-question-text').textContent = current.definition;
+            document.getElementById('quiz-feedback').classList.add('hidden');
+
+            const options = buildThreeOptions(current);
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "quiz-opt-btn w-full text-left px-4 py-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-blue-800 hover:bg-blue-50/40 font-semibold text-sm sm:text-base text-slate-800 transition flex items-center justify-between";
+                btn.dataset.id = opt.id;
+                btn.innerHTML = `<span>${opt.term}</span>`;
+                btn.onclick = () => handleQuizAnswer(opt.id, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function handleQuizAnswer(selectedId, clickedBtn) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const current = quizQueue[quizIndex];
+            const isCorrect = selectedId === current.id;
+            const allBtns = document.querySelectorAll('.quiz-opt-btn');
+
+            allBtns.forEach(b => {
+                b.disabled = true;
+                if (b === clickedBtn) {
+                    if (isCorrect) {
+                        b.className = "quiz-opt-btn w-full text-left px-4 py-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 font-bold text-sm sm:text-base text-emerald-900 flex items-center justify-between";
+                        b.innerHTML += `<span class="text-xs font-extrabold uppercase text-emerald-700">Correct ✓</span>`;
+                    } else {
+                        b.className = "quiz-opt-btn w-full text-left px-4 py-3.5 rounded-xl border-2 border-red-600 bg-red-50 font-semibold text-sm sm:text-base text-red-900 flex items-center justify-between";
+                        b.innerHTML += `<span class="text-xs font-extrabold uppercase text-red-700">Incorrect ✕</span>`;
+                    }
+                } else {
+                    b.className = "quiz-opt-btn w-full text-left px-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-400 font-medium text-sm sm:text-base flex items-center justify-between";
+                }
+            });
+
+            const feedbackBox = document.getElementById('quiz-feedback');
+            const feedbackText = document.getElementById('quiz-feedback-text');
+            feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-200', 'bg-red-50', 'text-red-900', 'border-red-200');
+
+            if (isCorrect) {
+                quizScore++;
+                triggerStarburst(clickedBtn);
+                feedbackBox.classList.add('bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-200');
+                feedbackText.textContent = "Correct!";
+            } else {
+                quizMissed.push(current);
+                triggerScreenShake();
+                feedbackBox.classList.add('bg-red-50', 'text-red-900', 'border', 'border-red-200');
+                feedbackText.textContent = "Incorrect.";
+            }
+        }
+
+        function nextQuizQuestion() {
+            quizIndex++;
+            if (quizIndex < quizQueue.length) {
+                renderQuizQuestion();
+            } else {
+                showQuizSummary();
+            }
+        }
+
+        function showQuizSummary() {
+            document.getElementById('quiz-container').classList.add('hidden');
+            const summary = document.getElementById('quiz-summary');
+            summary.classList.remove('hidden');
+
+            const pct = Math.round((quizScore / quizQueue.length) * 100);
+            document.getElementById('quiz-final-percent').textContent = `${pct}%`;
+            document.getElementById('quiz-final-stats').textContent = `Final Score: ${quizScore} out of ${quizQueue.length} (${pct}%)`;
+
+            const missedContainer = document.getElementById('quiz-missed-container');
+            const missedList = document.getElementById('quiz-missed-list');
+            missedList.innerHTML = '';
+
+            if (quizMissed.length > 0) {
+                missedContainer.classList.remove('hidden');
+                quizMissed.forEach(item => {
+                    const li = document.createElement('li');
+                    li.textContent = item.term;
+                    missedList.appendChild(li);
+                });
+            } else {
+                missedContainer.classList.add('hidden');
+            }
+        }
+
+        // ==========================================
+        // 3. TERM PRACTICE (REPEAT UNTIL ALL CORRECT)
+        // ==========================================
+        let practiceQueue = [];
+        let practiceTotal = 34;
+        let practiceClearedCount = 0;
+        let practiceAttempts = 0;
+        let practiceAnswered = false;
+        let retryIds = new Set();
+
+        function startPractice() {
+            practiceTotal = parseInt(document.getElementById('practice-length').value, 10);
+            practiceQueue = shuffleArray(TERMS_DATA).slice(0, practiceTotal);
+            practiceClearedCount = 0;
+            practiceAttempts = 0;
+            practiceAnswered = false;
+            retryIds.clear();
+
+            document.getElementById('practice-container').classList.remove('hidden');
+            document.getElementById('practice-summary').classList.add('hidden');
+            renderPracticeQuestion();
+        }
+
+        function renderPracticeQuestion() {
+            if (practiceQueue.length === 0) {
+                showPracticeSummary();
+                return;
+            }
+
+            practiceAnswered = false;
+            const current = practiceQueue[0];
+
+            document.getElementById('practice-cleared-badge').textContent = `Cleared: ${practiceClearedCount} / ${practiceTotal}`;
+            document.getElementById('practice-remaining-badge').textContent = `${practiceQueue.length} remaining in queue`;
+            document.getElementById('practice-progress-bar').style.width = `${Math.round((practiceClearedCount / practiceTotal) * 100)}%`;
+
+            const retryTag = document.getElementById('practice-requeue-tag');
+            if (retryIds.has(current.id)) {
+                retryTag.classList.remove('hidden');
+            } else {
+                retryTag.classList.add('hidden');
+            }
+
+            document.getElementById('practice-question-text').textContent = current.definition;
+            document.getElementById('practice-feedback').classList.add('hidden');
+
+            const options = buildThreeOptions(current);
+            const optionsContainer = document.getElementById('practice-options');
+            optionsContainer.innerHTML = '';
+
+            options.forEach(opt => {
+                const btn = document.createElement('button');
+                btn.className = "practice-opt-btn w-full text-left px-4 py-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-blue-800 hover:bg-blue-50/40 font-semibold text-sm sm:text-base text-slate-800 transition flex items-center justify-between";
+                btn.dataset.id = opt.id;
+                btn.innerHTML = `<span>${opt.term}</span>`;
+                btn.onclick = () => handlePracticeAnswer(opt.id, btn);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function handlePracticeAnswer(selectedId, clickedBtn) {
+            if (practiceAnswered) return;
+            practiceAnswered = true;
+            practiceAttempts++;
+
+            const current = practiceQueue.shift();
+            const isCorrect = selectedId === current.id;
+            const allBtns = document.querySelectorAll('.practice-opt-btn');
+
+            allBtns.forEach(b => {
+                b.disabled = true;
+                if (b === clickedBtn) {
+                    if (isCorrect) {
+                        b.className = "practice-opt-btn w-full text-left px-4 py-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 font-bold text-sm sm:text-base text-emerald-900 flex items-center justify-between";
+                        b.innerHTML += `<span class="text-xs font-extrabold uppercase text-emerald-700">Correct ✓</span>`;
+                    } else {
+                        b.className = "practice-opt-btn w-full text-left px-4 py-3.5 rounded-xl border-2 border-red-600 bg-red-50 font-semibold text-sm sm:text-base text-red-900 flex items-center justify-between";
+                        b.innerHTML += `<span class="text-xs font-extrabold uppercase text-red-700">Try Again Later</span>`;
+                    }
+                } else {
+                    b.className = "practice-opt-btn w-full text-left px-4 py-3.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-400 font-medium text-sm sm:text-base flex items-center justify-between";
+                }
+            });
+
+            const feedbackBox = document.getElementById('practice-feedback');
+            const feedbackText = document.getElementById('practice-feedback-text');
+            feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-900', 'border-emerald-200', 'bg-red-50', 'text-red-900', 'border-red-200');
+
+            if (isCorrect) {
+                practiceClearedCount++;
+                retryIds.delete(current.id);
+                triggerStarburst(clickedBtn);
+                document.getElementById('practice-cleared-badge').textContent = `Cleared: ${practiceClearedCount} / ${practiceTotal}`;
+                document.getElementById('practice-remaining-badge').textContent = `${practiceQueue.length} remaining in queue`;
+                document.getElementById('practice-progress-bar').style.width = `${Math.round((practiceClearedCount / practiceTotal) * 100)}%`;
+
+                feedbackBox.classList.add('bg-emerald-50', 'text-emerald-900', 'border', 'border-emerald-200');
+                feedbackText.textContent = "Correct! Term cleared from your practice queue.";
+            } else {
+                retryIds.add(current.id);
+                const insertPos = practiceQueue.length >= 2
+                    ? Math.floor(Math.random() * (practiceQueue.length - 1)) + 2
+                    : practiceQueue.length;
+                practiceQueue.splice(insertPos, 0, current);
+
+                triggerScreenShake();
+                document.getElementById('practice-remaining-badge').textContent = `${practiceQueue.length} remaining in queue`;
+                feedbackBox.classList.add('bg-red-50', 'text-red-900', 'border', 'border-red-200');
+                feedbackText.textContent = "Incorrect — this term has been placed back in your queue so you can master it.";
+            }
+        }
+
+        function nextPracticeQuestion() {
+            renderPracticeQuestion();
+        }
+
+        function showPracticeSummary() {
+            document.getElementById('practice-container').classList.add('hidden');
+            const summary = document.getElementById('practice-summary');
+            summary.classList.remove('hidden');
+            document.getElementById('practice-final-stats').textContent = `You cleared all ${practiceTotal} terms in ${practiceAttempts} total attempts!`;
+        }
+
+        // ==========================================
+        // 4. MATCHING GAME LOGIC
+        // ==========================================
+        let matchRoundTerms = [];
+        let selectedTermId = null;
+        let selectedDefId = null;
+        let matchedPairs = new Set();
+
+        function initMatchingRound() {
+            matchRoundTerms = shuffleArray(TERMS_DATA).slice(0, 6);
+            selectedTermId = null;
+            selectedDefId = null;
+            matchedPairs.clear();
+
+            document.getElementById('match-complete-banner').classList.add('hidden');
+            document.getElementById('match-count').textContent = '0';
+
+            const termsCol = document.getElementById('match-terms-col');
+            const defsCol = document.getElementById('match-defs-col');
+            termsCol.innerHTML = '';
+            defsCol.innerHTML = '';
+
+            const shuffledTerms = shuffleArray(matchRoundTerms);
+            const shuffledDefs = shuffleArray(matchRoundTerms);
+
+            shuffledTerms.forEach(item => {
+                const btn = document.createElement('button');
+                btn.id = `match-term-${item.id}`;
+                btn.className = "w-full text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-blue-800 font-bold text-sm text-slate-900 transition shadow-2xs";
+                btn.textContent = item.term;
+                btn.onclick = () => selectMatchTerm(item.id);
+                termsCol.appendChild(btn);
+            });
+
+            shuffledDefs.forEach(item => {
+                const btn = document.createElement('button');
+                btn.id = `match-def-${item.id}`;
+                btn.className = "w-full text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-blue-800 text-xs sm:text-sm text-slate-700 leading-relaxed transition shadow-2xs";
+                btn.textContent = item.definition;
+                btn.onclick = () => selectMatchDef(item.id);
+                defsCol.appendChild(btn);
+            });
+        }
+
+        function selectMatchTerm(id) {
+            if (matchedPairs.has(id)) return;
+            selectedTermId = (selectedTermId === id) ? null : id;
+            updateMatchSelectionStyles();
+            checkMatchPair();
+        }
+
+        function selectMatchDef(id) {
+            if (matchedPairs.has(id)) return;
+            selectedDefId = (selectedDefId === id) ? null : id;
+            updateMatchSelectionStyles();
+            checkMatchPair();
+        }
+
+        function updateMatchSelectionStyles() {
+            matchRoundTerms.forEach(item => {
+                const tBtn = document.getElementById(`match-term-${item.id}`);
+                const dBtn = document.getElementById(`match-def-${item.id}`);
+
+                if (!matchedPairs.has(item.id)) {
+                    tBtn.className = selectedTermId === item.id
+                        ? "w-full text-left p-4 rounded-xl border-2 border-blue-900 bg-blue-50 font-bold text-sm text-blue-950 transition shadow-2xs"
+                        : "w-full text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-blue-800 font-bold text-sm text-slate-900 transition shadow-2xs";
+
+                    dBtn.className = selectedDefId === item.id
+                        ? "w-full text-left p-4 rounded-xl border-2 border-red-600 bg-red-50 text-xs sm:text-sm text-red-950 font-medium leading-relaxed transition shadow-2xs"
+                        : "w-full text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-blue-800 text-xs sm:text-sm text-slate-700 leading-relaxed transition shadow-2xs";
+                }
+            });
+        }
+
+        function checkMatchPair() {
+            if (selectedTermId === null || selectedDefId === null) return;
+
+            const tBtn = document.getElementById(`match-term-${selectedTermId}`);
+            const dBtn = document.getElementById(`match-def-${selectedDefId}`);
+
+            if (selectedTermId === selectedDefId) {
+                matchedPairs.add(selectedTermId);
+                tBtn.className = "w-full text-left p-4 rounded-xl border-2 border-emerald-400 bg-emerald-50 font-bold text-sm text-emerald-900 opacity-75 cursor-default";
+                dBtn.className = "w-full text-left p-4 rounded-xl border-2 border-emerald-400 bg-emerald-50 text-xs sm:text-sm text-emerald-900 opacity-75 cursor-default leading-relaxed";
+                tBtn.disabled = true;
+                dBtn.disabled = true;
+
+                document.getElementById('match-count').textContent = matchedPairs.size;
+                selectedTermId = null;
+                selectedDefId = null;
+
+                if (matchedPairs.size === matchRoundTerms.length) {
+                    document.getElementById('match-complete-banner').classList.remove('hidden');
+                }
+            } else {
+                tBtn.classList.add('border-red-600', 'bg-red-50', 'animate-shake');
+                dBtn.classList.add('border-red-600', 'bg-red-50', 'animate-shake');
+
+                const prevT = tBtn;
+                const prevD = dBtn;
+                selectedTermId = null;
+                selectedDefId = null;
+
+                setTimeout(() => {
+                    prevT.classList.remove('animate-shake');
+                    prevD.classList.remove('animate-shake');
+                    updateMatchSelectionStyles();
+                }, 400);
+            }
+        }
+
+        // ==========================================
+        // 5. GLOSSARY / TERM LIST LOGIC
+        // ==========================================
+        function renderGlossary() {
+            const query = document.getElementById('glossary-search').value.trim().toLowerCase();
+            const grid = document.getElementById('glossary-grid');
+            grid.innerHTML = '';
+
+            const filtered = TERMS_DATA.filter(item =>
+                item.term.toLowerCase().includes(query) ||
+                item.definition.toLowerCase().includes(query)
+            );
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-10 text-sm text-slate-500 bg-white rounded-2xl border border-slate-200">No terms found matching "${query}".</div>`;
+                return;
+            }
+
+            filtered.forEach(item => {
+                const isMastered = masteredIds.has(item.id);
+                const card = document.createElement('div');
+                card.className = `p-5 rounded-2xl border transition flex flex-col justify-between gap-3 ${isMastered ? 'bg-emerald-50/40 border-emerald-200' : 'bg-white border-slate-200'}`;
+
+                card.innerHTML = `
+                    <div class="space-y-1.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 class="text-base font-bold text-slate-900">${item.term}</h3>
+                            <button onclick="toggleGlossaryMastered(${item.id})" class="shrink-0 text-xs font-semibold px-2.5 py-1 rounded-lg border transition ${isMastered ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100'}">
+                                ${isMastered ? 'Mastered ✓' : 'Mark Mastered'}
+                            </button>
+                        </div>
+                        <p class="text-sm text-slate-600 leading-relaxed">${item.definition}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function toggleGlossaryMastered(id) {
+            if (masteredIds.has(id)) {
+                masteredIds.delete(id);
+            } else {
+                masteredIds.add(id);
+            }
+            saveProgress();
+            renderGlossary();
+        }
+
+        // ==========================================
+        // INITIALIZE APP
+        // ==========================================
+        window.onload = function () {
+            updateMasteredHeader();
+            renderFlashcard();
+        };
+    </script>
+</body>
+</html>
